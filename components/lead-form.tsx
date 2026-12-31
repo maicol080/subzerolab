@@ -5,7 +5,7 @@ import { track } from "@/lib/track";
 export default function LeadForm({ id }: { id: string }) {
   const [brand, setBrand] = useState(""), [model, setModel] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle"), [msg, setMsg] = useState("");
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(false), [done, setDone] = useState(0);
   const models = catalog[brand] ?? [], manual = !models.length || model === "altro";
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,7 +27,7 @@ export default function LeadForm({ id }: { id: string }) {
   if (state === "success") return <div className="card" role="status"><h2 className="text-2xl">Richiesta ricevuta</h2><p className="mt-2">Un operatore SubZero Lab ti ricontatterà su WhatsApp. Non hai ancora effettuato un ordine.</p></div>;
   const field = (name: string, label: string, type = "text", auto = "off") =>
     <label htmlFor={`${id}-${name}`}>{label}<input id={`${id}-${name}`} name={name} type={type} autoComplete={auto} required maxLength={60} /></label>;
-  return <form className="card grid gap-3" onSubmit={submit} onFocus={() => { if (!started) { setStarted(true); track("FormStart"); } }}>
+  return <form className="card grid gap-3" onSubmit={submit} onInput={e => { const r = Array.from(e.currentTarget.querySelectorAll<HTMLInputElement>("[required]")); setDone(r.filter(x => x.validity.valid).length / r.length); }} onFocus={() => { if (!started) { setStarted(true); track("FormStart"); } }}>
     <p className="badge">Vetro in omaggio con la cover per iPhone*</p>
     <h2 className="text-2xl">Richiedi la tua offerta.</h2>
     <p className="text-sm">Lascia i tuoi contatti: ti ricontattiamo su WhatsApp per aiutarti a scegliere.</p>
@@ -41,7 +41,11 @@ export default function LeadForm({ id }: { id: string }) {
     <input name="website" tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" />
     <label className="check"><input type="checkbox" name="marketing" />Voglio ricevere offerte e novità (facoltativo)</label>
     {state === "error" && <p role="alert" className="font-bold text-[#ff8a75]">{msg}</p>}
-    <button className="cta" disabled={state === "loading"}>{state === "loading" ? "Invio in corso…" : "Ricevi la tua offerta →"}</button>
+    <button className={`cta ${done === 1 ? "ready" : ""}`} disabled={state === "loading"}>
+      <i style={{ width: `${done * 100}%` }} /><em aria-hidden="true" />
+      <span>{state === "loading" ? "Invio in corso…" : "Ricevi la mia offerta"}</span><b aria-hidden="true">→</b>
+    </button>
+    <p className="text-xs muted" aria-hidden="true">{done === 1 ? "Carica completa: invia!" : `Carica il pulsante compilando i campi: ${Math.round(done * 100)}%`}</p>
     <p className="text-xs">Compilando il modulo non effettui nessun ordine. <a className="underline" href="/privacy">Privacy Policy</a></p>
   </form>;
 }

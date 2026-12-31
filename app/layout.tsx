@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource/syne/800.css"; import "@fontsource/jetbrains-mono/700.css"; import "./globals.css";
+import "@fontsource/oswald/700.css"; import "@fontsource/poppins/400.css"; import "@fontsource/poppins/600.css"; import "@fontsource/jetbrains-mono/700.css"; import "./globals.css";
 import Tracking from "@/components/tracking";
 const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const title = "Cover personalizzate, vetro in omaggio per iPhone | SubZero Lab", description = "Acquista la tua cover SubZero Lab per iPhone e ricevi il vetro temperato in omaggio.";
