@@ -1,3 +1,3 @@
 # SubZero Lab
 npm install && cp .env.example .env.local && npm run dev
-Da completare: lib/catalog.ts, dati [DA COMPLETARE], variabili in .env.local
+Inserire in .env.local le chiavi EmailJS. Completare lib/catalog.ts e i campi [DA COMPLETARE].
