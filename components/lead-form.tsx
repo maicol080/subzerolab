@@ -41,7 +41,7 @@ export default function LeadForm({ id }: { id: string }) {
     <input name="website" tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" />
     <label className="check"><input type="checkbox" name="marketing" />Voglio ricevere offerte e novità (facoltativo)</label>
     {state === "error" && <p role="alert" className="font-bold text-[#ff8a75]">{msg}</p>}
-    <button className="cta" disabled={state === "loading"}>{state === "loading" ? "Invio in corso…" : "Ricevi la mia offerta →"}</button>
+    <button className="cta" disabled={state === "loading"}>{state === "loading" ? "Invio in corso…" : "Ricevi la tua offerta →"}</button>
     <p className="text-xs">Compilando il modulo non effettui nessun ordine. <a className="underline" href="/privacy">Privacy Policy</a></p>
   </form>;
 }
