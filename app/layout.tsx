@@ -5,5 +5,5 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const title = "Cover personalizzate, vetro in omaggio per iPhone | SubZero Lab", description = "Acquista la tua cover SubZero Lab per iPhone e ricevi il vetro temperato in omaggio.";
 export const metadata: Metadata = { metadataBase: new URL(site), title, description, alternates: { canonical: "/" }, openGraph: { title, description, locale: "it_IT", type: "website" }, icons: "/icon.svg" };
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="it"><body className="bg-white text-black">{children}<Tracking /></body></html>;
+  return <html lang="it"><body>{children}<Tracking /></body></html>;
 }

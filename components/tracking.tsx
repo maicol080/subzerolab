@@ -14,7 +14,7 @@ export default function Tracking() {
       {tt && <Script id="tt">{`!function(w,d){var q=w.ttq=w.ttq||[];['page','track'].forEach(function(m){q[m]=function(){q.push([m].concat([].slice.call(arguments)))}});q._i={'${tt}':[]};q._t={'${tt}':+new Date};q._o={'${tt}':{}};var s=d.createElement('script');s.async=!0;s.src='https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=${tt}&lib=ttq';d.head.appendChild(s);q.page()}(window,document)`}</Script>}
       {ga && <><Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} /><Script id="ga">{`window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${ga}')`}</Script></>}
     </>}
-    {c === null && <div className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-black bg-white p-3 text-sm flex flex-wrap items-center gap-2">
+    {c === null && <div className="fixed inset-x-0 bottom-0 z-50 bar p-3 text-sm flex flex-wrap items-center gap-2">
       <p className="flex-1 min-w-48">Usiamo cookie pubblicitari e statistici solo se accetti. <a className="underline" href="/privacy">Info</a></p>
       <button className="choice" onClick={() => choose("no")}>Rifiuta</button><button className="choice" onClick={() => choose("yes")}>Accetta</button>
     </div>}
