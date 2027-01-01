@@ -44,9 +44,8 @@ export default function LeadForm({ id }: { id: string }) {
     {state === "error" && <p role="alert" className="font-bold text-[#ff8a75]">{msg}</p>}
     <button className={`cta ${done === 1 ? "ready" : ""}`} disabled={state === "loading"}>
       <i style={{ width: `${done * 100}%` }} /><em aria-hidden="true" />
-      <span>{state === "loading" ? "Invio in corso…" : "Ricevi la mia offerta"}</span><b aria-hidden="true">→</b>
+      <span>{state === "loading" ? "Invio in corso…" : "Ricevi la tua offerta"}</span><b aria-hidden="true">→</b>
     </button>
-    <p className="text-xs muted" aria-hidden="true">{done === 1 ? "Carica completa: invia!" : `Carica il pulsante compilando i campi: ${Math.round(done * 100)}%`}</p>
-    <p className="text-xs">Compilando il modulo non effettui nessun ordine. <a className="underline" href="/privacy">Privacy Policy</a></p>
+    <p className="text-xs">Compilando il modulo non effettui nessun ordine. <a className="underline" href="https://subzerolab.store/policies/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></p>
   </form>;
 }
