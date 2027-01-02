@@ -1,6 +1,6 @@
 import LeadForm from "@/components/lead-form";
 import Fx from "@/components/fx";
-import { offer } from "@/lib/offer";
+import Disco from "@/components/disco";
 import { covers, img } from "@/lib/covers";
 const site = "https://subzerolab.store";
 const logo = <img src={`${site}/cdn/shop/files/SubZero_lab_logo_8deb0e6c-b53a-4c10-b227-505f4947a7b0.png?v=1745635892&width=300`} alt="SubZero Lab" width={100} height={67} className="w-[100px] h-auto" />;
@@ -18,10 +18,7 @@ export default function Page() {
       <LeadForm id="hero" />
     </header>
     <Kinetic a="Stampa HD" b="Paga alla consegna" />
-    <section className="wrap"><h2>Ora in sconto.</h2><div className="mt-6">{offer.map(([name, was, now, slug, pic]) => {
-      const row = <><img src={img(pic, 200)} alt="" width={76} height={102} loading="lazy" /><b>{name}</b>{now && <span><s>€{was}</s> <strong>€{now}</strong> ↗</span>}</>;
-      return slug ? <a key={name} data-fx className="deal reveal" href={`${site}/products/${slug}`} target="_blank" rel="noopener">{row}</a> : <div key={name} data-fx className="deal reveal">{row}</div>;
-    })}</div></section>
+    <section className="wrap overflow-hidden"><h2 className="text-center">Ora in sconto.</h2><Disco /></section>
     <section className="wrap text-center"><h2>Il tuo stile. Le tue regole.</h2><p className="muted mt-3">Rap, trap, motori o la tua foto. Tocca una cover per vederla sullo store.</p></section>
     <div className="marquee"><div className="track">{[...covers, ...covers].map(([f, slug, name], n) => {
       const copy = n >= covers.length;
